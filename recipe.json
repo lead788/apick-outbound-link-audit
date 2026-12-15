@@ -1,0 +1,67 @@
+{
+  "id": "apick-outbound-link-audit",
+  "bin": "outbound-link-audit",
+  "title": "외부 링크 점검",
+  "description": "페이지의 링크를 내부·외부로 나눠 외부로 나가는 링크를 정리합니다.",
+  "usage": "<파일.txt|값...>",
+  "input": {
+    "type": "lines",
+    "normalize": "url"
+  },
+  "options": [
+    {
+      "name": "same-origin",
+      "help": "같은 사이트 링크만(true/false)"
+    },
+    {
+      "name": "count",
+      "help": "최대 링크 수",
+      "default": "200"
+    }
+  ],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/web_links",
+      "params": {
+        "url": "{input}",
+        "same_origin": "{opt.same-origin}",
+        "max_links": "{opt.count}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "페이지",
+      "path": [
+        "$input"
+      ]
+    },
+    {
+      "name": "링크",
+      "path": [
+        "url",
+        "href"
+      ]
+    },
+    {
+      "name": "구분",
+      "path": [
+        "type",
+        "kind"
+      ]
+    }
+  ],
+  "rows": {
+    "path": [
+      "links"
+    ]
+  },
+  "summary": [
+    {
+      "type": "count_by",
+      "col": "구분",
+      "title": "구분별"
+    }
+  ]
+}

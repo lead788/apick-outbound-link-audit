@@ -1,0 +1,25 @@
+{
+  "name": "apick-outbound-link-audit",
+  "version": "1.0.0",
+  "description": "외부 링크 점검 — 페이지의 링크를 내부·외부로 나눠 외부로 나가는 링크를 정리합니다.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "outbound-link-audit": "bin/outbound-link-audit.mjs"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node bin/outbound-link-audit.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "apick",
+    "korean-api",
+    "web",
+    "links"
+  ],
+  "author": "APICK",
+  "homepage": "https://apick.app"
+}
